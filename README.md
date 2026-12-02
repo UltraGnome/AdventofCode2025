@@ -1,4 +1,4 @@
-Advent of Code 2025 - Python
+Advent of Code - Python
 
 
 
