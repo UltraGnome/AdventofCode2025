@@ -22,7 +22,6 @@ def instructions(barcode: str) -> int:
 
 class Part1:
 
-    # Take any two points \(A = (x_1, y_1)\) and \(C = (x_2, y_2)\) and treat them as opposite diagonal corners of a square.
     def solution(file_lines: list[str]) -> int:
 
         result = 0
