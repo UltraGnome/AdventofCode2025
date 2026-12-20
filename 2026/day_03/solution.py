@@ -34,7 +34,7 @@ class Part2:
                 x2, y2 = pts[j]
                 dx, dy = x2 - x1, y2 - y1
 
-                # Both rotated corners land on integer coords only if dx and dy share parity
+                # Both rotated corners land on integer coords only if dx and dy are either both even or both odd (share parity)
                 if (dx + dy) % 2 != 0:
                     continue
 
