@@ -50,6 +50,9 @@ Considering just the buttons on the Elves' fancy microwave, what is the sum of e
 
 
 --- Part Two ---
+
+BFS!  Reference;  https://notes.hamatti.org/technology/advent-of-code/2026/day-5
+
 Sometimes, when their code is compiling, the Elves have time for more than three button presses. They'd like to know every number they can make using the buttons on the fancy microwave.
 
 Of course, even fancy microwaves have limits, regardless of what the fancy salespeople want you to believe. In this case, the fancy microwave's screen can only display at most four digits. As a safety feature, if a button would cause the value displayed by the screen to exceed four digits, that button instead does nothing.
