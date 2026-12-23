@@ -1,5 +1,6 @@
 import numbers
 from itertools import product
+from collections.abc import Iterable
 
 def get_possible_test_button_pushes_3max():
     # items = {"9", "*9", "/2", "1->9", "oct", "bksp"}
@@ -16,12 +17,12 @@ def get_possible_test_button_pushes_3max():
     return button_pushes
 
 def get_possible_test_button_pushes():
-    items = ("9", "*9", "/2", "1->9", "oct", "bksp")
-    # items = {"0->7", "*7", "1->9", "*6", "1", "6", "/3","bksp","oct"}
+    # items = ("9", "*9", "/2", "1->9", "oct", "bksp")
+    items = {"0->7", "*7", "1->9", "*6", "1", "6", "/3","bksp","oct"}
     for length in range(1, len(items) + 1):
         yield from product(items, repeat=length)
 
-def calculate_instructions(instructions: list[str],limit: bool) -> int:
+def calculate_instructions(instructions: Iterable[list[str]],limit: bool) -> int:
         result = 0
 
         unique_results = {0}
@@ -38,7 +39,7 @@ def calculate_instructions(instructions: list[str],limit: bool) -> int:
                     case d if "/" in d:
                         print(f"{operation} : divide")
                         old_result = result
-                        result = int(result / int(m.lstrip("/")))
+                        result = int(result / int(d.lstrip("/")))
                         if limit and len(str(result)) > 4:
                             result = old_result
                         print(f"result={result} ")
@@ -58,8 +59,8 @@ def calculate_instructions(instructions: list[str],limit: bool) -> int:
                             result = int(str_result)
                     case o if "oct" in o:
                         print(f"{operation} : replace_with_octal_equivalent")
-                        oct_result = format(result, "o")
                         old_result = result
+                        oct_result = format(result, "o")
                         result = int(oct_result)
                         if limit and len(str(result)) > 4:
                             result = old_result
@@ -92,8 +93,6 @@ class Part2:
 
     def solution(self) -> int:
         instructions = get_possible_test_button_pushes()
-        found = len(instructions)
-        print(f"instructions found:{found}")
 
         return calculate_instructions(instructions, True)
 
